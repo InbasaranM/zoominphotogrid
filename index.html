@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Zoom Recap Studio</title>
+<meta name="color-scheme" content="light"><title>Zoom Recap Studio</title>
 <meta name="claude:search" content="Glass-style browser studio that turns 2 to 30 photos into a looping nested-zoom recap video. Choose zoom in or zoom out, 4:3, 9:16, 16:9 or 4:5, drag windows to place the next photo, reorder photos, add your own music and caption, then export MP4 or WebM at 1080p or 4K. Similar to infinite zoom image recap makers.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--b1:#f6dfae;--b2:#e8b27c;--b3:#d99a5e;--fg:#3a2412;--mut:#7d5a38;--gl:rgba(255,238,205,.5);--st:rgba(130,85,40,.4);--ac:#c4571f;--ac2:#e79a2c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#5a3315;--b2:#7a4318;--b3:#3a2210;--fg:#f7e4bd;--mut:#cfaa78;--gl:rgba(255,222,165,.08);--st:rgba(255,196,110,.28)}}
-:root[data-theme="dark"]{--b1:#5a3315;--b2:#7a4318;--b3:#3a2210;--fg:#f7e4bd;--mut:#cfaa78;--gl:rgba(255,222,165,.08);--st:rgba(255,196,110,.28)}
 *{box-sizing:border-box}
 html{min-height:100%;background:#24140a}
 body{margin:0;min-height:100vh;color:var(--fg);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(55% 45% at 20% 8%,var(--b1),transparent 72%),radial-gradient(50% 45% at 88% 25%,var(--b2),transparent 72%),radial-gradient(70% 60% at 50% 105%,var(--b3),transparent 72%),#24140a;background-attachment:fixed}
@@ -61,9 +59,7 @@ body{overflow-x:hidden}
 @media(hover:none){.th b{opacity:1;width:22px;height:22px;line-height:22px;top:-8px;right:-8px}.th img{height:58px}}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap"><style>
 :root{--pagefg:#0e0e2c;--bg:#f3f3ff;--blue:#2f2bff;--lime:#d4ff3f;--vio:#9b5cff;--ink:#0e0e2c;--fg:#0e0e2c;--mut:#5b5b86;--ac:#2f2bff;--ac2:#d4ff3f;--gl:#fff;--st:rgba(14,14,44,.14);--b1:#f3f3ff;--b2:#f3f3ff;--b3:#f3f3ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pagefg:#fff;--bg:#1226d6;--b1:#1226d6;--b2:#1226d6;--b3:#1226d6;--fg:#fff;--mut:#cfd6ff;--gl:#fff;--st:rgba(14,14,44,.14)}}
-:root[data-theme="dark"]{--pagefg:#fff;--bg:#1226d6;--b1:#1226d6;--b2:#1226d6;--b3:#1226d6;--fg:#fff;--mut:#cfd6ff;--gl:#fff;--st:rgba(14,14,44,.14)}
-html{background:var(--bg)}
+html{background:var(--bg);color-scheme:light}
 body{color:var(--pagefg);font-family:'DM Sans',system-ui,sans-serif;background:radial-gradient(circle at 7% 20%,#ff6a3d 0 7px,transparent 8px),radial-gradient(circle at 94% 38%,#2f2bff 0 9px,transparent 10px),radial-gradient(circle at 11% 72%,#2f2bff 0 5px,transparent 6px),radial-gradient(circle at 91% 90%,#ff6a3d 0 6px,transparent 7px),linear-gradient(rgba(47,43,255,.07) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,rgba(47,43,255,.07) 1px,transparent 1px) 0 0/34px 34px,var(--bg);background-attachment:fixed}
 body::before,body::after{content:none;animation:none}
 .hero{position:relative;padding:6px 0 26px}
@@ -309,7 +305,7 @@ setSize();
 const c=document.getElementById('bg');if(!c)return;
 const x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,dpr=1,items=[],bursts=[],mx=-9999,my=-9999,pvx=0,pvy=0,lx=0,ly=0,scr=0,last=0,hot=0;
-const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+const dark=()=>false;
 const LIGHT=['#2f2bff','#d4ff3f','#9b5cff','#ff6a3d'],DARK=['#ffffff','#d4ff3f','#c6a8ff','#ff8a5c'];
 const kinds=['orb','ring','plus','dot','dia'];
 function make(){
@@ -318,7 +314,7 @@ function make(){
     items.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,
     r:(10+Math.random()*20)*z,z,k:kinds[i%kinds.length],c:i%4,a:Math.random()*6.28,va:(Math.random()-.5)*.012,ph:Math.random()*6.28});}
 }
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);make();if(rm)draw(0)}
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);make()}
 function shape(it,col,ink){
   const r=it.r;x.fillStyle=col;x.strokeStyle=ink;x.lineWidth=2;
   if(it.k==='orb'){const g=x.createRadialGradient(-r*.3,-r*.35,r*.1,0,0,r);g.addColorStop(0,'#fff');g.addColorStop(.25,col);g.addColorStop(1,col);x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,6.283);x.fill();x.stroke()}
@@ -336,10 +332,10 @@ function draw(dt){
   x.lineWidth=1.5;
   for(const it of items){
     const py=((it.y-scr*it.z*.25)%H+H)%H,dx=it.x-mx,dy=py-my,dist=Math.hypot(dx,dy);
-    if(!rm&&dt){
+    if(dt){
       if(dist<R&&dist>1){const f=(1-dist/R)*(.9+Math.min(6,Math.hypot(pvx,pvy))*.12);it.vx+=dx/dist*f*.9;it.vy+=dy/dist*f*.9;it.va+=f*.01*(dx>0?1:-1)}
       it.vx*=.965;it.vy*=.965;
-      it.x+=(it.vx+Math.sin(it.ph+last/2400)*.12)*it.z*dt*.06*16/16;it.y+=(it.vy+Math.cos(it.ph+last/2900)*.12)*it.z*dt*.06;
+      const amb=rm?.25:1;it.x+=(it.vx+Math.sin(it.ph+last/2400)*.12*amb)*it.z*dt*.06;it.y+=(it.vy+Math.cos(it.ph+last/2900)*.12*amb)*it.z*dt*.06;
       it.a+=it.va;it.va*=.98;
       if(it.x<-40)it.x=W+40;if(it.x>W+40)it.x=-40;if(it.y<-40)it.y+=H+80;if(it.y>H+40)it.y-=H+80;
     }
@@ -360,15 +356,15 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(40,t-last||16);la
   draw(dt)}
 function burst(px,py){for(let i=0;i<16;i++){const a=Math.random()*6.283,s=1.5+Math.random()*4;bursts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.5,r:3+Math.random()*5,c:i%4,l:1})}
   for(const it of items){const dx=it.x-px,dy=it.y-py,dist=Math.hypot(dx,dy)||1;if(dist<260){const f=(1-dist/260)*7;it.vx+=dx/dist*f;it.vy+=dy/dist*f;it.va+=(Math.random()-.5)*.15}}}
-if(!rm){
+{
   addEventListener('pointermove',e=>{pvx=e.clientX-lx;pvy=e.clientY-ly;lx=e.clientX;ly=e.clientY;mx=e.clientX;my=e.clientY},{passive:true});
-  addEventListener('pointerleave',()=>{mx=my=-9999});
+  document.documentElement.addEventListener('pointerleave',()=>{mx=my=-9999});addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
   addEventListener('pointerup',e=>{if(e.pointerType==='touch'){setTimeout(()=>{mx=my=-9999},500)}});
   addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;const t=e.target.tagName;if(t!=='INPUT'&&t!=='CANVAS')burst(e.clientX,e.clientY)},{passive:true});
   addEventListener('scroll',()=>{scr=scrollY},{passive:true});
   document.addEventListener('mouseleave',()=>{mx=my=-9999});
 }
-addEventListener('resize',size);size();if(!rm)requestAnimationFrame(loop);
+addEventListener('resize',size);size();requestAnimationFrame(loop);
 })();
 </script>
 </body></html>
